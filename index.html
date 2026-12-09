@@ -23,7 +23,7 @@
     header h1 { font-size: 1.35rem; margin: 0 0 4px; }
     header p { font-size: 0.85rem; color: var(--muted); margin: 0; }
     
-    /* Ad Placeholder Slots */
+    /* Ad Slots */
     .ad-slot {
       background: #e9ecef;
       border: 1px dashed #cbd5e1;
@@ -37,6 +37,7 @@
       margin: 14px 0;
       text-align: center;
       overflow: hidden;
+      padding: 6px;
     }
 
     .card {
@@ -95,8 +96,19 @@
       <p>Fast daily utilities for WhatsApp &amp; Mobile Money</p>
     </header>
 
-    <!-- TOP AD SLOT: Paste your Adsterra / Monetag 320x50 Banner Code inside this div -->
-    <div class="ad-slot" id="ad-top">Ad Space (320x50 Banner)</div>
+    <!-- TOP AD SLOT: 320x50 Banner -->
+    <div class="ad-slot" id="ad-top">
+      <script>
+        atOptions = {
+          'key' : '6df6d3deff3cdd8220ebe03dbcb20610',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/6df6d3deff3cdd8220ebe03dbcb20610"></script>
+    </div>
 
     <!-- TOOL 1: WHATSAPP DIRECT CHAT -->
     <div class="card">
@@ -111,8 +123,11 @@
       <p class="note">Great for dispatch riders, customers, and quick inquiries without cluttering your contacts.</p>
     </div>
 
-    <!-- MIDDLE AD SLOT: Paste Native Banner / 300x250 Ad Code here -->
-    <div class="ad-slot" id="ad-mid">Ad Space (Native / 300x250)</div>
+    <!-- MIDDLE AD SLOT: Native Banner -->
+    <div class="ad-slot" id="ad-mid">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/0b5cffb37875978a2dfdb417654b8eea"></script>
+      <div id="container-0b5cffb37875978a2dfdb417654b8eea"></div>
+    </div>
 
     <!-- TOOL 2: MOMO FEE CALCULATOR -->
     <div class="card">
@@ -147,9 +162,6 @@
       <button class="btn-secondary" onclick="shareTool()">📤 Share Link on WhatsApp</button>
     </div>
 
-    <!-- BOTTOM AD SLOT -->
-    <div class="ad-slot" id="ad-bottom">Ad Space (Footer Banner)</div>
-
     <footer>
       Ghana Quick Tools • Fast, lightweight &amp; free to use.
     </footer>
@@ -162,7 +174,6 @@
         alert('Please enter a valid phone number.');
         return;
       }
-      // Convert local 024/055/020/027 format to 233 format
       if (raw.startsWith('0') && raw.length === 10) {
         raw = '233' + raw.substring(1);
       }
@@ -180,10 +191,8 @@
         return;
       }
 
-      // 2026 MTN Send Fee: 0.75% up to GH₵1,000, flat GH₵7.50 above GH₵1,000
       let sendFee = amt > 1000 ? 7.50 : amt * 0.0075;
 
-      // 2026 MTN Cash-out Fee: GH₵0.50 under GH₵50, 1% from GH₵50-1999.99, flat GH₵20 at GH₵2,000+
       let cashoutFee = 0;
       if (amt < 50) {
         cashoutFee = 0.50;
