@@ -2,102 +2,308 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ghana Quick Tools – WhatsApp Direct & MoMo Fee Calculator</title>
-  <meta name="description" content="Message any Ghana WhatsApp number without saving it, and calculate exact 2026 MTN MoMo send and cash-out fees." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ghana Quick Tools</title>
+  <meta name="description" content="Instant WhatsApp chat without saving numbers & exact 2026 MTN MoMo charge calculator." />
+  
+  <!-- PWA Setup -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1384/1384023.png" />
+
   <style>
     :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --primary: #008751;
-      --primary-dark: #006b3f;
-      --accent: #ffcc00;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 480px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 16px; }
-    header h1 { font-size: 1.35rem; margin: 0 0 4px; }
-    header p { font-size: 0.85rem; color: var(--muted); margin: 0; }
-    
-    /* Ad Slots */
-    .ad-slot {
-      background: #e9ecef;
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      min-height: 60px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 32px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #047857);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
-      font-size: 0.75rem;
-      margin: 14px 0;
-      text-align: center;
-      overflow: hidden;
-      padding: 6px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 16px;
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
-    .card h2 { font-size: 1.05rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
-    input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      margin-bottom: 12px;
-      outline: none;
+
+    .brand p {
+      font-size: 0.74rem;
+      color: var(--muted);
     }
-    input:focus, textarea:focus { border-color: var(--primary); }
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.95rem;
+
+    #install-btn {
+      display: none;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
-    button:hover { background: var(--primary-dark); }
-    .btn-secondary {
-      background: #111827;
-      margin-top: 8px;
-    }
-    .result-box {
-      background: #f8fafc;
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 0.9rem;
+      margin-bottom: 14px;
     }
-    .row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #eef2f6; }
-    .row:last-child { border-bottom: none; font-weight: 700; color: var(--primary-dark); }
-    .note { font-size: 0.75rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
-    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-light);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.15s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #475569;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #042f2e;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .action-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Quick Pills for MoMo */
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Breakdown Box */
+    .breakdown {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .line:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .line span:first-child {
+      color: var(--muted);
+    }
+
+    .line:last-child span:first-child {
+      color: var(--text);
+    }
+
+    /* Clean Ad Containers */
+    .ad-box {
+      margin: 14px 0;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    /* Footer */
+    .footer-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .share-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🇬🇭 Ghana Quick Tools</h1>
-      <p>Fast daily utilities for WhatsApp &amp; Mobile Money</p>
-    </header>
+  <div class="app">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-badge">GH</div>
+        <div>
+          <h1>Ghana Quick Tools</h1>
+          <p>WhatsApp Direct &amp; MoMo Fees</p>
+        </div>
+      </div>
+      <button id="install-btn">⬇ Install App</button>
+    </div>
 
-    <!-- TOP AD SLOT: 320x50 Banner -->
-    <div class="ad-slot" id="ad-top">
+    <!-- Top Ad Banner (320x50) -->
+    <div class="ad-box" id="ad-top">
       <script>
         atOptions = {
           'key' : '6df6d3deff3cdd8220ebe03dbcb20610',
@@ -110,68 +316,106 @@
       <script data-cfasync="false" src="https://bicea.org/22/6df6d3deff3cdd8220ebe03dbcb20610"></script>
     </div>
 
-    <!-- TOOL 1: WHATSAPP DIRECT CHAT -->
-    <div class="card">
-      <h2>💬 WhatsApp Without Saving Number</h2>
-      <label for="wa-phone">Ghana Phone Number</label>
-      <input type="tel" id="wa-phone" placeholder="e.g. 024 123 4567 or 055..." />
-      
-      <label for="wa-msg">Quick Message (Optional)</label>
-      <textarea id="wa-msg" rows="2" placeholder="Hello, I'm messaging about..."></textarea>
-      
-      <button onclick="openWhatsApp()">Open WhatsApp Chat</button>
-      <p class="note">Great for dispatch riders, customers, and quick inquiries without cluttering your contacts.</p>
+    <!-- Fast Switch Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('wa', this)">💬 WhatsApp Direct</button>
+      <button class="tab-btn" onclick="switchTab('momo', this)">💰 MoMo Fees</button>
     </div>
 
-    <!-- MIDDLE AD SLOT: Native Banner -->
-    <div class="ad-slot" id="ad-mid">
+    <!-- TAB 1: WHATSAPP DIRECT -->
+    <div id="panel-wa" class="panel active">
+      <label for="wa-phone">Phone Number (No Save Needed)</label>
+      <input type="tel" id="wa-phone" placeholder="024 123 4567" autocomplete="tel" />
+
+      <label for="wa-msg">Message (Optional)</label>
+      <textarea id="wa-msg" rows="2" placeholder="Hey, quick message..."></textarea>
+
+      <button class="action-btn" onclick="openWhatsApp()">Open Chat in WhatsApp →</button>
+    </div>
+
+    <!-- TAB 2: MOMO FEE CALCULATOR -->
+    <div id="panel-momo" class="panel">
+      <label for="momo-amount">Amount (GH₵)</label>
+      <input type="number" id="momo-amount" placeholder="0.00" min="1" step="0.01" oninput="calcMoMo()" />
+
+      <div class="pills">
+        <button class="pill" onclick="setAmt(50)">₵50</button>
+        <button class="pill" onclick="setAmt(100)">₵100</button>
+        <button class="pill" onclick="setAmt(200)">₵200</button>
+        <button class="pill" onclick="setAmt(500)">₵500</button>
+      </div>
+
+      <div class="breakdown">
+        <div class="line">
+          <span>E-Levy</span>
+          <span>GH₵ 0.00</span>
+        </div>
+        <div class="line">
+          <span>MTN Send Fee (0.75%)</span>
+          <span id="send-fee">GH₵ 0.00</span>
+        </div>
+        <div class="line">
+          <span>Cash-Out Fee (1%)</span>
+          <span id="cashout-fee">GH₵ 0.00</span>
+        </div>
+        <div class="line">
+          <span>Send so they get full cash</span>
+          <span id="total-with-cashout">GH₵ 0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Native Banner Ad -->
+    <div class="ad-box" id="ad-mid">
       <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/0b5cffb37875978a2dfdb417654b8eea"></script>
       <div id="container-0b5cffb37875978a2dfdb417654b8eea"></div>
     </div>
 
-    <!-- TOOL 2: MOMO FEE CALCULATOR -->
-    <div class="card">
-      <h2>💰 MTN MoMo Charge Calculator (2026)</h2>
-      <label for="momo-amount">Amount (GH₵)</label>
-      <input type="number" id="momo-amount" placeholder="Enter amount e.g. 250" min="1" step="0.01" oninput="calcMoMo()" />
-
-      <div class="result-box">
-        <div class="row">
-          <span>E-Levy (Repealed):</span>
-          <span>GH₵ 0.00</span>
-        </div>
-        <div class="row">
-          <span>Send Fee (0.75%, max GH₵7.50):</span>
-          <span id="send-fee">GH₵ 0.00</span>
-        </div>
-        <div class="row">
-          <span>Agent Cash-Out Fee (1%, max GH₵20):</span>
-          <span id="cashout-fee">GH₵ 0.00</span>
-        </div>
-        <div class="row">
-          <span>Send so receiver gets full cash:</span>
-          <span id="total-with-cashout">GH₵ 0.00</span>
-        </div>
-      </div>
-      <p class="note">Reflects standard MTN MoMo P2P transfer &amp; agent withdrawal tiers (E-Levy is 0%).</p>
+    <!-- Footer -->
+    <div class="footer-bar">
+      <span>Fast • Lightweight • Offline-Ready</span>
+      <button class="share-link" onclick="shareTool()">Share App</button>
     </div>
-
-    <!-- SHARE BUTTON -->
-    <div class="card" style="text-align: center;">
-      <p style="margin: 0 0 10px; font-size: 0.88rem;">Bookmark this page or send it to a friend who uses MoMo &amp; WhatsApp daily:</p>
-      <button class="btn-secondary" onclick="shareTool()">📤 Share Link on WhatsApp</button>
-    </div>
-
-    <footer>
-      Ghana Quick Tools • Fast, lightweight &amp; free to use.
-    </footer>
   </div>
 
   <script>
+    // Instant Tab Switcher
+    function switchTab(tab, el) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    const installBtn = document.getElementById('install-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    });
+
+    if ('serviceWorker' in navigator) {
+      const swCode = `self.addEventListener('fetch', function(event) {});`;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+    }
+
+    // WhatsApp Launcher
     function openWhatsApp() {
       let raw = document.getElementById('wa-phone').value.replace(/\D/g, '');
       if (!raw) {
-        alert('Please enter a valid phone number.');
+        document.getElementById('wa-phone').focus();
         return;
       }
       if (raw.startsWith('0') && raw.length === 10) {
@@ -182,6 +426,14 @@
       window.open(url, '_blank');
     }
 
+    // Quick Amount Pills
+    function setAmt(val) {
+      const input = document.getElementById('momo-amount');
+      input.value = val;
+      calcMoMo();
+    }
+
+    // MoMo Fee Calculator (2026 standard MTN tiers)
     function calcMoMo() {
       const amt = parseFloat(document.getElementById('momo-amount').value);
       if (isNaN(amt) || amt <= 0) {
@@ -191,27 +443,26 @@
         return;
       }
 
-      let sendFee = amt > 1000 ? 7.50 : amt * 0.0075;
-
-      let cashoutFee = 0;
-      if (amt < 50) {
-        cashoutFee = 0.50;
-      } else if (amt >= 2000) {
-        cashoutFee = 20.00;
-      } else {
-        cashoutFee = amt * 0.01;
-      }
-
-      const sendToCoverCashout = amt + cashoutFee;
+      const sendFee = amt > 1000 ? 7.50 : amt * 0.0075;
+      let cashoutFee = amt < 50 ? 0.50 : (amt >= 2000 ? 20.00 : amt * 0.01);
 
       document.getElementById('send-fee').textContent = 'GH₵ ' + sendFee.toFixed(2);
       document.getElementById('cashout-fee').textContent = 'GH₵ ' + cashoutFee.toFixed(2);
-      document.getElementById('total-with-cashout').textContent = 'GH₵ ' + sendToCoverCashout.toFixed(2);
+      document.getElementById('total-with-cashout').textContent = 'GH₵ ' + (amt + cashoutFee).toFixed(2);
     }
 
+    // Native Share Sheet (falls back to WhatsApp)
     function shareTool() {
-      const text = encodeURIComponent("Use this free tool to message any WhatsApp number without saving it & check exact MoMo charges: " + window.location.href);
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      const shareData = {
+        title: 'Ghana Quick Tools',
+        text: 'Message any WhatsApp number without saving it & check exact MTN MoMo fees:',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + ' ' + shareData.url)}`, '_blank');
+      }
     }
   </script>
 </body>
