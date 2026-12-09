@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghana Quick Tools – WhatsApp Direct & MoMo Fee Calculator</title>
+  <meta name="description" content="Message any Ghana WhatsApp number without saving it, and calculate exact 2026 MTN MoMo send and cash-out fees." />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --primary: #008751;
+      --primary-dark: #006b3f;
+      --accent: #ffcc00;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 480px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { font-size: 1.35rem; margin: 0 0 4px; }
+    header p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    
+    /* Ad Placeholder Slots */
+    .ad-slot {
+      background: #e9ecef;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      margin: 14px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #111827;
+      margin-top: 8px;
+    }
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #eef2f6; }
+    .row:last-child { border-bottom: none; font-weight: 700; color: var(--primary-dark); }
+    .note { font-size: 0.75rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🇬🇭 Ghana Quick Tools</h1>
+      <p>Fast daily utilities for WhatsApp &amp; Mobile Money</p>
+    </header>
+
+    <!-- TOP AD SLOT: Paste your Adsterra / Monetag 320x50 Banner Code inside this div -->
+    <div class="ad-slot" id="ad-top">Ad Space (320x50 Banner)</div>
+
+    <!-- TOOL 1: WHATSAPP DIRECT CHAT -->
+    <div class="card">
+      <h2>💬 WhatsApp Without Saving Number</h2>
+      <label for="wa-phone">Ghana Phone Number</label>
+      <input type="tel" id="wa-phone" placeholder="e.g. 024 123 4567 or 055..." />
+      
+      <label for="wa-msg">Quick Message (Optional)</label>
+      <textarea id="wa-msg" rows="2" placeholder="Hello, I'm messaging about..."></textarea>
+      
+      <button onclick="openWhatsApp()">Open WhatsApp Chat</button>
+      <p class="note">Great for dispatch riders, customers, and quick inquiries without cluttering your contacts.</p>
+    </div>
+
+    <!-- MIDDLE AD SLOT: Paste Native Banner / 300x250 Ad Code here -->
+    <div class="ad-slot" id="ad-mid">Ad Space (Native / 300x250)</div>
+
+    <!-- TOOL 2: MOMO FEE CALCULATOR -->
+    <div class="card">
+      <h2>💰 MTN MoMo Charge Calculator (2026)</h2>
+      <label for="momo-amount">Amount (GH₵)</label>
+      <input type="number" id="momo-amount" placeholder="Enter amount e.g. 250" min="1" step="0.01" oninput="calcMoMo()" />
+
+      <div class="result-box">
+        <div class="row">
+          <span>E-Levy (Repealed):</span>
+          <span>GH₵ 0.00</span>
+        </div>
+        <div class="row">
+          <span>Send Fee (0.75%, max GH₵7.50):</span>
+          <span id="send-fee">GH₵ 0.00</span>
+        </div>
+        <div class="row">
+          <span>Agent Cash-Out Fee (1%, max GH₵20):</span>
+          <span id="cashout-fee">GH₵ 0.00</span>
+        </div>
+        <div class="row">
+          <span>Send so receiver gets full cash:</span>
+          <span id="total-with-cashout">GH₵ 0.00</span>
+        </div>
+      </div>
+      <p class="note">Reflects standard MTN MoMo P2P transfer &amp; agent withdrawal tiers (E-Levy is 0%).</p>
+    </div>
+
+    <!-- SHARE BUTTON -->
+    <div class="card" style="text-align: center;">
+      <p style="margin: 0 0 10px; font-size: 0.88rem;">Bookmark this page or send it to a friend who uses MoMo &amp; WhatsApp daily:</p>
+      <button class="btn-secondary" onclick="shareTool()">📤 Share Link on WhatsApp</button>
+    </div>
+
+    <!-- BOTTOM AD SLOT -->
+    <div class="ad-slot" id="ad-bottom">Ad Space (Footer Banner)</div>
+
+    <footer>
+      Ghana Quick Tools • Fast, lightweight &amp; free to use.
+    </footer>
+  </div>
+
+  <script>
+    function openWhatsApp() {
+      let raw = document.getElementById('wa-phone').value.replace(/\D/g, '');
+      if (!raw) {
+        alert('Please enter a valid phone number.');
+        return;
+      }
+      // Convert local 024/055/020/027 format to 233 format
+      if (raw.startsWith('0') && raw.length === 10) {
+        raw = '233' + raw.substring(1);
+      }
+      const msg = encodeURIComponent(document.getElementById('wa-msg').value.trim());
+      const url = msg ? `https://wa.me/${raw}?text=${msg}` : `https://wa.me/${raw}`;
+      window.open(url, '_blank');
+    }
+
+    function calcMoMo() {
+      const amt = parseFloat(document.getElementById('momo-amount').value);
+      if (isNaN(amt) || amt <= 0) {
+        document.getElementById('send-fee').textContent = 'GH₵ 0.00';
+        document.getElementById('cashout-fee').textContent = 'GH₵ 0.00';
+        document.getElementById('total-with-cashout').textContent = 'GH₵ 0.00';
+        return;
+      }
+
+      // 2026 MTN Send Fee: 0.75% up to GH₵1,000, flat GH₵7.50 above GH₵1,000
+      let sendFee = amt > 1000 ? 7.50 : amt * 0.0075;
+
+      // 2026 MTN Cash-out Fee: GH₵0.50 under GH₵50, 1% from GH₵50-1999.99, flat GH₵20 at GH₵2,000+
+      let cashoutFee = 0;
+      if (amt < 50) {
+        cashoutFee = 0.50;
+      } else if (amt >= 2000) {
+        cashoutFee = 20.00;
+      } else {
+        cashoutFee = amt * 0.01;
+      }
+
+      const sendToCoverCashout = amt + cashoutFee;
+
+      document.getElementById('send-fee').textContent = 'GH₵ ' + sendFee.toFixed(2);
+      document.getElementById('cashout-fee').textContent = 'GH₵ ' + cashoutFee.toFixed(2);
+      document.getElementById('total-with-cashout').textContent = 'GH₵ ' + sendToCoverCashout.toFixed(2);
+    }
+
+    function shareTool() {
+      const text = encodeURIComponent("Use this free tool to message any WhatsApp number without saving it & check exact MoMo charges: " + window.location.href);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
