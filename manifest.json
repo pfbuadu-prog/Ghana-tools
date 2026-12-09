@@ -1,0 +1,18 @@
+{
+  "name": "Ghana Quick Tools",
+  "short_name": "Ghana Tools",
+  "description": "WhatsApp Direct Chat without saving numbers & MTN MoMo fee calculator.",
+  "start_url": "/Ghana-tools/",
+  "scope": "/Ghana-tools/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#008751",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1384/1384023.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
